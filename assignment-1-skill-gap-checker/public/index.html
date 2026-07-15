@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skill Gap Checker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Skill Gap Checker</h1>
+      <p class="subtitle">Assignment 1 — compare a resume against a job description and see matched skills, missing skills, and match percentage.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <label for="resume">Resume text</label>
+          <label class="upload-btn">
+            Upload .txt
+            <input type="file" id="resumeFile" accept=".txt,text/plain" hidden />
+          </label>
+        </div>
+        <textarea id="resume" placeholder="Paste resume text here, or upload a .txt file...">React
+JavaScript
+TypeScript
+Redux
+HTML
+CSS</textarea>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <label for="jd">Job description text</label>
+          <label class="upload-btn">
+            Upload .txt
+            <input type="file" id="jdFile" accept=".txt,text/plain" hidden />
+          </label>
+        </div>
+        <textarea id="jd" placeholder="Paste job description text here, or upload a .txt file...">React
+TypeScript
+Redux
+AWS
+Docker</textarea>
+      </section>
+    </main>
+
+    <div class="actions">
+      <button id="compareBtn">Compare Skills</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <section id="results" class="results hidden">
+      <div class="score-row">
+        <div class="score-circle" id="scoreCircle">
+          <span id="scoreValue">0%</span>
+        </div>
+        <div class="score-label">
+          <h2>Match Percentage</h2>
+          <p id="sourceNote" class="source-note"></p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-col">
+          <h3>Matched Skills</h3>
+          <div id="matchedChips" class="grouped-chips"></div>
+        </div>
+        <div class="skills-col">
+          <h3>Missing Skills</h3>
+          <div id="missingChips" class="grouped-chips"></div>
+        </div>
+      </div>
+
+      <details class="raw-details">
+        <summary>Extracted skills (raw)</summary>
+        <div class="raw-grid">
+          <div>
+            <h4>From Resume</h4>
+            <div id="resumeChips" class="chips"></div>
+          </div>
+          <div>
+            <h4>From Job Description</h4>
+            <div id="jdChips" class="chips"></div>
+          </div>
+        </div>
+        <div class="test-note">
+          Run <code>npm test</code> in this folder to see the automated test suite covering this comparison logic.
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fit Verdict</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Fit Verdict</h1>
+      <p class="subtitle">Assignment 2 — compare a resume against a job description and get a Qualified / Almost There / Not Yet verdict with supporting reasons.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <label for="resume">Resume text</label>
+          <label class="upload-btn">
+            Upload .txt
+            <input type="file" id="resumeFile" accept=".txt,text/plain" hidden />
+          </label>
+        </div>
+        <textarea id="resume" placeholder="Paste resume text here, or upload a .txt file...">React
+JavaScript
+TypeScript
+Redux
+HTML
+CSS</textarea>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <label for="jd">Job description text</label>
+          <label class="upload-btn">
+            Upload .txt
+            <input type="file" id="jdFile" accept=".txt,text/plain" hidden />
+          </label>
+        </div>
+        <textarea id="jd" placeholder="Paste job description text here, or upload a .txt file...">React
+TypeScript
+Redux
+AWS
+Docker</textarea>
+      </section>
+    </main>
+
+    <div class="actions">
+      <button id="verdictBtn">Get Verdict</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <section id="results" class="results hidden">
+      <div class="verdict-row">
+        <span id="verdictBadge" class="verdict-badge">Verdict</span>
+        <span id="matchPercentNote" class="source-note"></span>
+      </div>
+
+      <h3>Reasons</h3>
+      <ul id="reasonsList" class="reasons-list"></ul>
+
+      <p id="sourceNote" class="source-note"></p>
+
+      <details class="raw-details">
+        <summary>Skill breakdown by category</summary>
+        <div class="raw-grid">
+          <div>
+            <h4>Matched</h4>
+            <div id="matchedChips" class="grouped-chips"></div>
+          </div>
+          <div>
+            <h4>Missing</h4>
+            <div id="missingChips" class="grouped-chips"></div>
+          </div>
+        </div>
+        <div class="test-note">
+          Run <code>npm test</code> in this folder to see the automated test suite covering this verdict logic.
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
